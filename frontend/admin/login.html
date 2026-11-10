@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>تسجيل الدخول — نظام استعارة الكتب - جمعية أدبي حائل</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/shared/css/base.css" />
+    <link rel="stylesheet" href="/shared/css/components.css" />
+    <link rel="stylesheet" href="/admin/css/pages/login.css" />
+    <script type="module" src="/admin/js/pages/login.js"></script>
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="card login-card" aria-labelledby="login-title">
+        <div class="login-card__brand">
+          <img class="login-card__logo" src="/assets/adabi-hail-logo.png" alt="شعار جمعية أدبي حائل" width="60" height="120" />
+          <h1 id="login-title">نظام استعارة الكتب</h1>
+          <p>جمعية أدبي حائل — سجّل دخولك لإدارة الكتب والإعارات</p>
+        </div>
+        <form id="login-form" class="form-grid" novalidate>
+          <div class="alert alert--error" id="login-alert" role="alert" hidden></div>
+          <div class="field">
+            <label class="label" for="email">البريد الإلكتروني</label>
+            <input class="input ltr-input" id="email" name="email" type="email" autocomplete="username" required autofocus />
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="password">كلمة المرور</label>
+            <input class="input ltr-input" id="password" name="password" type="password" autocomplete="current-password" required />
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="login-button">تسجيل الدخول</button>
+        </form>
+        <a class="login-card__back" href="/">العودة إلى الموقع العام</a>
+      </section>
+    </main>
+  </body>
+</html>

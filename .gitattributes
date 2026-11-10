@@ -1,0 +1,11 @@
+# Store text files with LF line endings and check them out as LF on every OS.
+# Shell scripts in particular break with Windows CRLF endings.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.dump binary

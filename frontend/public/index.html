@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نظام استعارة الكتب - جمعية أدبي حائل</title>
+    <meta name="description" content="تصفح كتب المكتبة واطلب استعارة كتابك القادم بسهولة." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/shared/css/base.css" />
+    <link rel="stylesheet" href="/shared/css/components.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/home.css" />
+    <script type="module" src="/js/pages/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <span class="hero__eyebrow">مكتبة مجتمعية مفتوحة للجميع</span>
+            <h1 class="hero__title">كتابك القادم <span>على بُعد طلب</span></h1>
+            <p class="hero__lead">ابحث في مجموعة المكتبة، تحقق من توفر الكتاب، وأرسل طلب الاستعارة في أقل من دقيقة.</p>
+            <form class="search-box" action="/books" method="get" role="search">
+              <label class="visually-hidden" for="hero-search">ابحث عن كتاب</label>
+              <div class="input-group">
+                <svg class="input-group__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input class="input" id="hero-search" name="search" type="search" placeholder="ابحث بعنوان الكتاب أو اسم المؤلف" autocomplete="off" />
+              </div>
+              <button class="btn btn--primary btn--lg" type="submit">بحث</button>
+            </form>
+            <dl class="hero__stats" id="hero-stats" aria-live="polite">
+              <div><dt>كتاب في المكتبة</dt><dd data-stat="total">—</dd></div>
+              <div><dt>متاح للاستعارة الآن</dt><dd data-stat="available">—</dd></div>
+              <div><dt>تصنيف</dt><dd data-stat="categories">—</dd></div>
+            </dl>
+          </div>
+          <div class="hero__art" aria-hidden="true">
+            <div class="hero__shelf" id="hero-shelf"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <h2>تصفح حسب التصنيف</h2>
+              <p>اختر مجالًا لعرض كتبه</p>
+            </div>
+          </div>
+          <div class="category-list" id="category-list"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <h2>أحدث الكتب</h2>
+              <p>آخر ما أضيف إلى رفوف المكتبة</p>
+            </div>
+            <a class="btn btn--secondary" href="/books">عرض كل الكتب</a>
+          </div>
+          <div class="book-grid" id="latest-books"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="steps">
+            <h2 class="steps__title">كيف تستعير كتابًا؟</h2>
+            <ol class="steps__list">
+              <li class="steps__item">
+                <span class="steps__number">1</span>
+                <h3>اختر كتابك</h3>
+                <p>ابحث في الكتب المتاحة واطلع على تفاصيل كل كتاب وحالة توفره.</p>
+              </li>
+              <li class="steps__item">
+                <span class="steps__number">2</span>
+                <h3>أرسل الطلب</h3>
+                <p>أدخل اسمك ورقم جوالك وبريدك، وحدد تاريخ الاستلام وتاريخ الإرجاع.</p>
+              </li>
+              <li class="steps__item">
+                <span class="steps__number">3</span>
+                <h3>استلم الكتاب</h3>
+                <p>تراجع المكتبة طلبك وتتواصل معك لتأكيد الاستلام. لا تنسَ الإرجاع في موعده.</p>
+              </li>
+            </ol>
+            <a class="btn btn--primary btn--lg" href="/borrow">ابدأ طلب استعارة</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+  </body>
+</html>

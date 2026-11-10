@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>إدارة الإعارات — نظام استعارة الكتب - جمعية أدبي حائل</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/shared/css/base.css" />
+    <link rel="stylesheet" href="/shared/css/components.css" />
+    <link rel="stylesheet" href="/admin/css/admin.css" />
+    <script type="module" src="/admin/js/pages/borrowings.js"></script>
+  </head>
+  <body class="admin">
+    <main class="admin-main" id="main">
+      <header class="page-header">
+        <div>
+          <h1>إدارة الإعارات</h1>
+          <p>ابحث وصفِّ سجلات الإعارة، واعتمد الطلبات وسجّل الإرجاع والتمديد.</p>
+        </div>
+        <div class="page-header__actions">
+          <button type="button" class="btn btn--primary" id="add-borrowing">إضافة إعارة</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <nav class="status-tabs" id="status-tabs" aria-label="تصفية حسب الحالة"></nav>
+        <form class="toolbar" id="filters" role="search">
+          <div class="field">
+            <label class="label" for="f-search">بحث بالاسم أو الجوال أو البريد</label>
+            <div class="input-group">
+              <svg class="input-group__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" id="f-search" name="search" type="search" placeholder="الاسم، الجوال، البريد، رقم المرجع أو الكتاب" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="f-bookId">الكتاب</label>
+            <select class="select" id="f-bookId" name="bookId"><option value="">كل الكتب</option></select>
+          </div>
+          <div class="field">
+            <label class="label" for="f-dateField">التصفية بتاريخ</label>
+            <select class="select" id="f-dateField" name="dateField">
+              <option value="start_date">تاريخ البدء</option>
+              <option value="due_date">تاريخ الإرجاع المتوقع</option>
+              <option value="returned_on">تاريخ الإرجاع الفعلي</option>
+              <option value="created_at">تاريخ تقديم الطلب</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="f-from">من</label>
+            <input class="input" id="f-from" name="from" type="date" />
+          </div>
+          <div class="field">
+            <label class="label" for="f-to">إلى</label>
+            <input class="input" id="f-to" name="to" type="date" />
+          </div>
+          <div class="field">
+            <label class="label" for="f-sort">الترتيب</label>
+            <select class="select" id="f-sort" name="sort">
+              <option value="newest">الأحدث أولًا</option>
+              <option value="oldest">الأقدم أولًا</option>
+              <option value="due_asc">الأقرب استحقاقًا</option>
+              <option value="due_desc">الأبعد استحقاقًا</option>
+              <option value="start_desc">تاريخ البدء (الأحدث)</option>
+            </select>
+          </div>
+          <div class="toolbar__actions">
+            <button type="button" class="btn btn--ghost" id="reset-filters">مسح التصفية</button>
+          </div>
+        </form>
+        <div id="table" aria-live="polite"></div>
+        <div id="pagination"></div>
+      </section>
+    </main>
+  </body>
+</html>

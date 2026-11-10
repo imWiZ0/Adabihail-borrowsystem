@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design tokens — the single source for colours, type, spacing and depth.
+   Shared by the public website and the admin dashboard.
+   ========================================================================== */
+:root {
+  /* Brand */
+  --color-primary-900: #0b3d3a;
+  --color-primary-800: #0f4f4a;
+  --color-primary-700: #0f766e;
+  --color-primary-600: #0d9488;
+  --color-primary-100: #ccfbf1;
+  --color-primary-50: #effcf9;
+  --color-accent-600: #c2780b;
+  --color-accent-100: #fdf0d5;
+
+  /* Neutrals */
+  --color-ink: #1c2430;
+  --color-ink-soft: #3f4a5a;
+  --color-muted: #6b7684;
+  --color-subtle: #98a2b0;
+  --color-border: #e3e6ea;
+  --color-border-strong: #cfd5dc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f7f8;
+  --color-background: #f4f3ef;
+
+  /* Feedback */
+  --color-success: #15803d;
+  --color-success-bg: #e3f6e9;
+  --color-warning: #b45309;
+  --color-warning-bg: #fdf1dc;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-info: #1d4ed8;
+  --color-info-bg: #e5edfd;
+
+  /* Borrowing statuses */
+  --status-pending-fg: #a15c07;
+  --status-pending-bg: #fdf1dc;
+  --status-active-fg: #1d4ed8;
+  --status-active-bg: #e5edfd;
+  --status-due-soon-fg: #c2410c;
+  --status-due-soon-bg: #ffedd5;
+  --status-overdue-fg: #b42318;
+  --status-overdue-bg: #fdecea;
+  --status-returned-fg: #15803d;
+  --status-returned-bg: #e3f6e9;
+  --status-cancelled-fg: #4b5563;
+  --status-cancelled-bg: #eef0f2;
+  --status-rejected-fg: #9f1239;
+  --status-rejected-bg: #fde8ee;
+
+  /* Typography */
+  --font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.625rem;
+  --font-size-3xl: 2.125rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height: 1.7;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape & depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-md: 0 6px 16px -4px rgb(16 24 40 / 0.1), 0 2px 6px -2px rgb(16 24 40 / 0.05);
+  --shadow-lg: 0 20px 40px -12px rgb(16 24 40 / 0.22);
+  --focus-ring: 0 0 0 3px rgb(13 148 136 / 0.3);
+
+  /* Layout */
+  --container-width: 1200px;
+  --header-height: 68px;
+  --transition: 160ms ease;
+}

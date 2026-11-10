@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>طلب استعارة — نظام استعارة الكتب - جمعية أدبي حائل</title>
+    <meta name="description" content="أرسل طلب استعارة كتاب من المكتبة." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/shared/css/base.css" />
+    <link rel="stylesheet" href="/shared/css/components.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/borrow.css" />
+    <script type="module" src="/js/pages/borrow.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="مسار التنقل">
+            <a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>طلب استعارة</span>
+          </nav>
+          <h1>طلب استعارة كتاب</h1>
+          <p>املأ البيانات التالية، وستراجع المكتبة طلبك وتتواصل معك للتأكيد.</p>
+        </div>
+      </section>
+
+      <div class="container borrow-layout" id="borrow-layout">
+        <section class="card borrow-form-card" id="form-section">
+          <form id="borrow-form" class="card__body" novalidate>
+            <div class="alert alert--error" id="form-alert" role="alert" hidden></div>
+
+            <h2 class="form-section-title">الكتاب والفترة</h2>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label class="label" for="bookId">الكتاب المطلوب<span class="required" aria-hidden="true">*</span></label>
+                <select class="select" id="bookId" name="bookId" required>
+                  <option value="">جارٍ تحميل الكتب…</option>
+                </select>
+                <span class="field-error" data-error-for="bookId"></span>
+              </div>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label class="label" for="startDate">تاريخ بدء الاستعارة<span class="required" aria-hidden="true">*</span></label>
+                <input class="input" id="startDate" name="startDate" type="date" required />
+                <span class="field-error" data-error-for="startDate"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="dueDate">تاريخ الإرجاع المتوقع<span class="required" aria-hidden="true">*</span></label>
+                <input class="input" id="dueDate" name="dueDate" type="date" required />
+                <span class="field-hint" id="duration-hint"></span>
+                <span class="field-error" data-error-for="dueDate"></span>
+              </div>
+            </div>
+            <div class="availability-check" id="availability-check" aria-live="polite" hidden></div>
+
+            <h2 class="form-section-title">بياناتك</h2>
+            <div class="form-grid form-grid--2">
+              <div class="field field--full">
+                <label class="label" for="fullName">الاسم الكامل<span class="required" aria-hidden="true">*</span></label>
+                <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" maxlength="120" required placeholder="مثال: سارة محمد العتيبي" />
+                <span class="field-error" data-error-for="fullName"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="phone">رقم الجوال<span class="required" aria-hidden="true">*</span></label>
+                <input class="input ltr-input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="05XXXXXXXX" />
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="email">البريد الإلكتروني<span class="required" aria-hidden="true">*</span></label>
+                <input class="input ltr-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="name@example.com" />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">لا تملأ هذا الحقل</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary btn--lg" type="submit" id="submit-button">إرسال طلب الاستعارة</button>
+            </div>
+            <p class="field-hint">بإرسال الطلب تتعهد بإعادة الكتاب بحالة جيدة في الموعد المحدد.</p>
+          </form>
+        </section>
+
+        <aside class="borrow-aside" id="book-preview" aria-live="polite">
+          <div class="card card__body borrow-aside__empty">
+            <p>اختر كتابًا لعرض تفاصيله هنا.</p>
+          </div>
+        </aside>
+
+        <section class="card confirmation" id="confirmation" hidden tabindex="-1" aria-labelledby="confirmation-title"></section>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+  </body>
+</html>

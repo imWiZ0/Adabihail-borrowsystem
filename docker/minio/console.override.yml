@@ -1,0 +1,16 @@
+# =============================================================================
+# Optional: expose the MinIO web console on this machine only.
+#
+#   docker compose -f docker-compose.yml -f docker/minio/console.override.yml up -d minio
+#   → open http://127.0.0.1:9101  (log in with MINIO_ROOT_USER / MINIO_ROOT_PASSWORD)
+#
+# Return to the private default afterwards with:
+#   docker compose up -d minio
+# =============================================================================
+services:
+  minio:
+    ports:
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9101}:9001"
+    networks:
+      - internal
+      - edge

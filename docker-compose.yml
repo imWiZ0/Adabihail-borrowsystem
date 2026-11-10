@@ -1,0 +1,139 @@
+# =============================================================================
+# Book Borrowing Management System
+#
+#   docker compose up -d
+#
+# Services: app (Node.js + Express), db (PostgreSQL), minio (object storage).
+# Only the app is published, and only on 127.0.0.1. PostgreSQL and MinIO live
+# on an internal network with no published ports and no internet access.
+# =============================================================================
+name: book-borrowing
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: book-borrowing-app:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Riyadh}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_USE_SSL: "false"
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+      MINIO_BUCKET: ${MINIO_BUCKET:-book-covers}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-مدير النظام}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-12}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DUE_SOON_DAYS: ${DUE_SOON_DAYS:-3}
+      MAX_BORROW_DAYS: ${MAX_BORROW_DAYS:-30}
+      MAX_ADVANCE_DAYS: ${MAX_ADVANCE_DAYS:-60}
+      RATE_LIMIT_LOGIN_MAX: ${RATE_LIMIT_LOGIN_MAX:-10}
+      RATE_LIMIT_BORROW_MAX: ${RATE_LIMIT_BORROW_MAX:-10}
+      RATE_LIMIT_API_MAX: ${RATE_LIMIT_API_MAX:-600}
+    ports:
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8080}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - edge
+      - internal
+    logging: *default-logging
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - internal
+    logging: *default-logging
+
+  minio:
+    # Official MinIO images are no longer published; pgsty/minio is the
+    # community-maintained build of the same server (override with MINIO_IMAGE).
+    image: ${MINIO_IMAGE:-pgsty/minio:RELEASE.2026-08-04T00-00-00Z}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BROWSER: "on"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - internal
+    logging: *default-logging
+
+  # Optional web UI for browsing the database. Not started by default:
+  #   docker compose --profile tools up -d adminer   → http://127.0.0.1:8081
+  adminer:
+    image: ${ADMINER_IMAGE:-adminer:6.2.0}
+    profiles: ["tools"]
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8081}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
+      - edge
+    logging: *default-logging
+
+networks:
+  # Public-facing bridge: only the app joins it so its port can be published.
+  edge:
+  # Private network for app ↔ db ↔ minio. No outbound internet access.
+  internal:
+    internal: true
+
+volumes:
+  postgres_data:
+  minio_data:

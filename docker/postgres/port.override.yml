@@ -1,0 +1,17 @@
+# =============================================================================
+# Optional: expose PostgreSQL on this machine only, for desktop clients
+# (DBeaver, pgAdmin, TablePlus, DataGrip, psql on the host…).
+#
+#   docker compose -f docker-compose.yml -f docker/postgres/port.override.yml up -d db
+#   → host 127.0.0.1, port 55433, database/user/password from .env (POSTGRES_*)
+#
+# Return to the private default afterwards with:
+#   docker compose up -d db
+# =============================================================================
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55433}:5432"
+    networks:
+      - internal
+      - edge
